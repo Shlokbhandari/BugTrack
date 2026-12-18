@@ -14,7 +14,7 @@ try {
   await connectDB();
   console.log('MongoDB connected');
 
-  app.listen(port, (error) => {
+  app.listen(port, '127.0.0.1', (error) => {
     if (error) {
       return failStartup(`Cannot listen on port ${port} (${error.code}).`);
     }

@@ -1,1 +1,108 @@
 @import "tailwindcss";
+
+@layer base {
+  body {
+    background: #f6f7fb;
+    color: #191d34;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1 { @apply text-2xl font-bold tracking-tight sm:text-3xl; }
+  h2 { @apply text-lg font-bold tracking-tight; }
+  h3 { @apply font-semibold; }
+  button, select { cursor: pointer; }
+  button:disabled { @apply cursor-not-allowed opacity-55; }
+  :focus-visible { outline: 3px solid #7965ee; outline-offset: 3px; }
+  input, select, textarea {
+    @apply w-full min-w-0 rounded-lg border bg-white px-3 py-2 text-base font-normal text-slate-800 sm:text-sm;
+    border-color: #d7dbe6;
+    min-height: 42px;
+  }
+  input::placeholder, textarea::placeholder { color: #697489; }
+  textarea { resize: vertical; }
+  body:has(dialog[open]) { overflow: hidden; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-[92%] max-w-6xl; }
+  .site-header { @apply border-b border-slate-200 bg-white py-4; }
+  .brand { @apply flex items-center gap-2.5 text-[22px] font-bold tracking-tight; }
+  .brand span {
+    @apply grid size-9 place-items-center rounded-xl text-white;
+    background: linear-gradient(140deg, #8463ff, #5134d6);
+  }
+  .btn, .icon-btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-colors;
+  }
+  .btn {
+    @apply border border-slate-200 bg-white px-4 py-2 shadow-xs hover:bg-slate-50;
+  }
+  .icon-btn { @apply size-10 text-slate-600 hover:bg-slate-100; }
+  .primary { @apply border-transparent bg-[#6144df] text-white hover:bg-[#4f32c4]; }
+  .danger { @apply border-transparent bg-red-700 text-white hover:bg-red-800; }
+
+  /* Summary and shared indicators */
+  .panel {
+    @apply rounded-2xl border border-slate-200 bg-white;
+    box-shadow: 0 2px 4px #19244805;
+  }
+  .metric { @apply relative min-w-0 p-4 sm:p-6; }
+  .metric dt { @apply text-sm font-medium text-slate-600; }
+  .metric dd { @apply mt-2 text-3xl font-bold tracking-tight tabular-nums; }
+  .tile { @apply mb-3 grid size-10 place-items-center rounded-xl sm:absolute sm:top-6 sm:right-6 sm:size-11; }
+  .badge, .priority { @apply inline-flex w-fit items-center gap-1.5 whitespace-nowrap text-[13px] font-medium; }
+  .badge { @apply rounded-full px-2.5 py-1; }
+  .bug { background: #eeeaff; color: #6442cf; }
+  .open { background: #fff0ed; color: #bd3825; }
+  .progress { background: #e9f2ff; color: #215eb5; }
+  .resolved { background: #def8ed; color: #09734f; }
+  .high { color: #c03532; }
+  .medium { color: #975900; }
+  .low { color: #486080; }
+
+  /* List and filters */
+  .toolbar { @apply flex flex-col gap-4 p-4 sm:p-6 lg:flex-row lg:items-center lg:justify-between; }
+  .count { @apply rounded-full bg-slate-100 px-2.5 py-0.5 text-sm font-semibold text-slate-600; }
+  .reset { @apply min-h-9 text-sm font-semibold text-violet-700 hover:underline; }
+  .filters { @apply grid grid-cols-2 gap-2 sm:grid-cols-[1fr_auto_auto] sm:gap-3; }
+  .filters select { @apply sm:w-36; }
+  .search { @apply relative col-span-2 sm:col-span-1 lg:w-60; }
+  .search svg { @apply absolute top-1/2 left-3 -translate-y-1/2 text-slate-500; }
+  .search input { @apply pl-10; }
+  .bug-grid {
+    @apply grid w-full items-center gap-4 border-t border-slate-200 px-6 text-left;
+    grid-template-columns: minmax(0, 1fr) 17% 14% 16% 16px;
+  }
+  .labels { @apply bg-slate-50 py-3 text-xs font-semibold tracking-wider text-slate-600 uppercase; }
+  .row { @apply py-5 text-[15px] hover:bg-violet-50/50 focus-visible:-outline-offset-4; }
+  .row > svg { @apply text-slate-400; }
+  li:last-child .row { @apply rounded-b-2xl; }
+  .state {
+    @apply flex min-h-64 flex-col items-center justify-center gap-2 border-t border-slate-200 p-6 text-center text-sm text-slate-600;
+  }
+  .state h3 { @apply text-lg text-slate-900; }
+  .state svg { @apply mb-2 box-content rounded-2xl bg-violet-50 p-4 text-violet-600; }
+  .state .btn { @apply mt-3; }
+
+  /* Details, forms and confirmation */
+  dialog {
+    @apply m-auto max-h-[90dvh] w-[92%] max-w-lg rounded-2xl bg-white p-5 text-inherit shadow-2xl sm:p-7;
+    overflow-wrap: anywhere;
+  }
+  dialog::backdrop { background: rgb(16 22 44 / 45%); }
+  dialog h2 { @apply text-xl; }
+  dialog label { @apply grid min-w-0 gap-2 text-sm font-semibold; }
+  .actions { @apply mt-5 flex flex-wrap justify-end gap-3 border-t border-slate-200 pt-5; }
+  form .actions { @apply mt-0; }
+  .alert { @apply mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-800; }
+
+  @media (width < 48rem) {
+    .labels { display: none; }
+    .row { @apply flex flex-wrap gap-x-3 gap-y-3 px-4 py-4; }
+    .row > span:first-child { width: calc(100% - 2rem); }
+    .row > svg { order: 1; margin-left: auto; }
+    .row .badge, .row .priority, .row time { order: 2; font-size: 12px; }
+    .row time { margin-left: auto; }
+  }
+}
